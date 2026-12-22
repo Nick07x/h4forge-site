@@ -209,3 +209,15 @@ figure.shot { margin: 10px 0 2px; }
 figure.shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 figure.shot figcaption { color: var(--muted); font-size: .9em; margin-top: 4px; }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; }
+
+/* the guide's skills and classes: the original next to the mod */
+.was-now table { width: 100%; min-width: 640px; }
+.was-now td { text-align: left; vertical-align: middle; padding: 6px 10px; }
+.was-now td.name { color: var(--gold-2); font-weight: 700; }
+.was-now td.same { color: var(--muted); }
+.was-now tr.branch th { text-align: left; font: 700 1.05rem "Alegreya SC", serif; padding: 8px 10px; }
+.skill { display: flex; align-items: center; gap: 8px; }
+.was-now td.skills { white-space: nowrap; }
+.was-now td.skills .skill + .skill { margin-top: 4px; }
+img.sk { width: 30px; height: 30px; border-radius: 50%; flex: none; }
+.branch img.sk { width: 36px; height: 36px; }
