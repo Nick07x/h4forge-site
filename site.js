@@ -48,7 +48,8 @@
 
   // Counters. Downloads: the public repository's Releases (download_count of
   // every asset; an asset named H4Forge_RMG* is the generator, any other the
-  // mod), which also gives the download buttons the newest file. Visits:
+  // mod), which also gives the download buttons the newest file: of a mod
+  // release the installer, data-asset="mod-zip" the archive. Visits:
   // GoatCounter's public counter. A counter that fails to load stays hidden.
   var cfg = document.body.dataset;
 
@@ -70,14 +71,18 @@
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (releases) {
         var sum = { mod: 0, rmg: 0 }, newest = {};
-        releases.forEach(function (rel) {       // newest release first
-          if (rel.draft) return;
+        releases = releases.filter(function (rel) { return !rel.draft; });
+        // newest first: GitHub orders by the tag's commit, not by the publication
+        releases.sort(function (a, b) { return a.published_at < b.published_at ? 1 : -1; });
+        releases.forEach(function (rel) {
           rel.assets.forEach(function (a) {
             var k = kindOf(a);
             sum[k] += a.download_count;
-            if (!newest[k]) newest[k] = a.browser_download_url;
+            var button = k === 'mod' && /\.zip$/i.test(a.name) ? 'mod-zip' : k;
+            if (!newest[button]) newest[button] = a.browser_download_url;
           });
         });
+        newest.mod = newest.mod || newest['mod-zip'];
         show('mod', sum.mod.toLocaleString());
         show('rmg', sum.rmg.toLocaleString());
         document.querySelectorAll('a[data-asset]').forEach(function (a) {
